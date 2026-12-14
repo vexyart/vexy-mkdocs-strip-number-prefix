@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - CI matrix now covers Python 3.13 and a dedicated MkDocs 1.5 / 1.6 compatibility job
 - `src_docs/050--migration.md` — migration guide comparing with `mkdocs-awesome-pages-plugin`
 - `src_docs/060--edge-cases.md` — documents `00--` prefix, filename collisions, and strict-mode error messages
@@ -18,9 +19,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Inline comment explaining the ordered-dict (insertion-order) behaviour of collision detection
 
 ### Changed
+
 - `[docs]` optional extras updated to use real PyPI package names (`mkdocs-material`, `mkdocs-awesome-pages-plugin`)
 
 ### Fixed
+
 - **CRITICAL**: Fixed src_path modification issue that caused FileNotFoundError during MkDocs builds
 - Fixed navigation title display to strip numeric prefixes from tab and sidebar navigation
 - Fixed test configuration to properly initialize plugin config defaults
@@ -31,6 +34,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Ensured git-tag-based VCS versioning with hatch-vcs works correctly
 
 ### Added
+
 - **NEW**: Navigation title stripping via `strip_nav_titles` configuration option (enabled by default)
 - **NEW**: `on_nav` hook to clean navigation titles in both tab and sidebar navigation
 - **NEW**: Comprehensive test suite expansion from 14 to 24 tests with 95% coverage
@@ -42,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Type ignore comments for MkDocs base plugin inheritance
 
 ### Changed
+
 - **BREAKING**: Plugin no longer modifies `src_path` - preserves original file paths on disk
 - Enhanced collision detection to use virtual clean paths instead of modified source paths
 - Improved file path replacement to use stem-based matching for MkDocs URL structure
@@ -51,6 +56,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.2.0] - 2025-01-14
 
 ### Changed
+
 - **BREAKING**: Migrated to src-layout package structure
 - **BREAKING**: Minimum Python version is now 3.9
 - **BREAKING**: Improved type safety with strict typing
@@ -58,6 +64,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Switched to standard library logging for better integration
 
 ### Added
+
 - Comprehensive test suite with >90% coverage
 - Pre-commit hooks for code quality
 - GitHub Actions CI/CD workflows
@@ -68,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Improved link rewriting with anchor support
 
 ### Fixed
+
 - Better handling of subdirectory paths
 - Improved regex pattern validation
 - More robust collision detection
@@ -76,6 +84,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [0.1.0] - 2025-01-10
 
 ### Added
+
 - Initial release of vexy-mkdocs-strip-number-prefix plugin
 - Core functionality to strip numeric prefixes from URLs while preserving source filenames
 - Configurable regex pattern for matching prefixes (default: `^\\d+--`)
@@ -86,18 +95,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Support for MkDocs 1.5.0+
 
 ### Features
+
 - **Pattern Matching**: Flexible regex-based prefix detection
 - **Collision Detection**: Prevents duplicate URLs with configurable strictness
 - **Link Rewriting**: Automatically updates internal markdown links
 - **Debug Mode**: Detailed logging for troubleshooting
 - **Type Safety**: Full type hints for better IDE support
 
-[Unreleased]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/compare/v0.2.0...HEAD
-[0.2.0]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/compare/v0.1.0...v0.2.0
-[0.1.0]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/releases/tag/v0.1.0
-
 ## 2026-10-18: documentation plugins
 
 - Use MaterialX search, inherited metadata and a topic index; keep ordered navigation in awesome-nav.
 - The documentation wrapper installs the plugins required by this site.
 - Strict documentation build and rendered output checks passed.
+
+[0.1.0]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/releases/tag/v0.1.0
+[0.2.0]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/compare/v0.1.0...v0.2.0
+[unreleased]: https://github.com/vexyart/vexy-mkdocs-strip-number-prefix/compare/v0.2.0...HEAD

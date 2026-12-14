@@ -10,49 +10,51 @@ dynamic = ["version"]
 description = "MkDocs plugin to strip numeric prefixes from page URLs while keeping them in source files"
 readme = "README.md"
 requires-python = ">=3.9"
-license = {text = "MIT"}
-authors = [
-    {name = "Vexy Lines Team", email = "help@vexy.art"},
+license = { text = "MIT" }
+authors = [{ name = "Vexy Lines Team", email = "help@vexy.art" }]
+maintainers = [{ name = "Vexy Lines Team", email = "help@vexy.art" }]
+keywords = [
+  "mkdocs",
+  "plugin",
+  "documentation",
+  "url",
+  "slug",
+  "prefix",
+  "numbering",
 ]
-maintainers = [
-    {name = "Vexy Lines Team", email = "help@vexy.art"},
-]
-keywords = ["mkdocs", "plugin", "documentation", "url", "slug", "prefix", "numbering"]
 classifiers = [
-    "Development Status :: 4 - Beta",
-    "Framework :: MkDocs",
-    "Intended Audience :: Developers",
-    "License :: OSI Approved :: MIT License",
-    "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
-    "Topic :: Documentation",
-    "Topic :: Software Development :: Documentation",
-    "Topic :: Text Processing",
+  "Development Status :: 4 - Beta",
+  "Framework :: MkDocs",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Documentation",
+  "Topic :: Software Development :: Documentation",
+  "Topic :: Text Processing",
 ]
-dependencies = [
-    "mkdocs>=1.5.0",
-]
+dependencies = ["mkdocs>=1.5.0"]
 
 [project.optional-dependencies]
 dev = [
-    "pytest>=7.4.0",
-    "pytest-cov>=4.1.0",
-    "pytest-mock>=3.11.0",
-    "pyyaml>=6.0",
-    "ruff>=0.1.0",
-    "black>=23.7.0",
-    "mypy>=1.5.0",
-    "pre-commit>=3.3.0",
+  "pytest>=7.4.0",
+  "pytest-cov>=4.1.0",
+  "pytest-mock>=3.11.0",
+  "pyyaml>=6.0",
+  "ruff>=0.1.0",
+  "black>=23.7.0",
+  "mypy>=1.5.0",
+  "pre-commit>=3.3.0",
 ]
 docs = [
-    "mkdocs-material>=9.4.0",
-    "mkdocstrings[python]>=0.24.0",
-    "mkdocs-awesome-pages-plugin>=2.9.0",
+  "mkdocs-material>=9.4.0",
+  "mkdocstrings[python]>=0.24.0",
+  "mkdocs-awesome-pages-plugin>=2.9.0",
 ]
 
 [project.urls]
@@ -75,13 +77,7 @@ version-file = "src/mkdocs_strip_number_prefix/_version.py"
 packages = ["src/mkdocs_strip_number_prefix"]
 
 [tool.hatch.build.targets.sdist]
-include = [
-    "/src",
-    "/tests",
-    "/README.md",
-    "/CHANGELOG.md",
-    "/LICENSE",
-]
+include = ["/src", "/tests", "/README.md", "/CHANGELOG.md", "/LICENSE"]
 
 [tool.ruff]
 line-length = 100
@@ -90,25 +86,25 @@ src = ["src", "tests"]
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "C4",  # flake8-comprehensions
-    "UP",  # pyupgrade
-    "ARG", # flake8-unused-arguments
-    "PIE", # flake8-pie
-    "PL",  # pylint
-    "RUF", # ruff-specific rules
+  "E",   # pycodestyle errors
+  "W",   # pycodestyle warnings
+  "F",   # pyflakes
+  "I",   # isort
+  "B",   # flake8-bugbear
+  "C4",  # flake8-comprehensions
+  "UP",  # pyupgrade
+  "ARG", # flake8-unused-arguments
+  "PIE", # flake8-pie
+  "PL",  # pylint
+  "RUF", # ruff-specific rules
 ]
 ignore = [
-    "PLR0913", # Too many arguments
-    "PLR2004", # Magic value used in comparison
+  "PLR0913", # Too many arguments
+  "PLR2004", # Magic value used in comparison
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S101"]  # Allow assert in tests
+"tests/*" = ["S101"] # Allow assert in tests
 
 [tool.black]
 line-length = 100
@@ -127,9 +123,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-filterwarnings = [
-    "ignore::DeprecationWarning",
-]
+filterwarnings = ["ignore::DeprecationWarning"]
 
 [tool.coverage.run]
 source = ["src/mkdocs_strip_number_prefix"]

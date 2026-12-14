@@ -46,9 +46,10 @@ Python code examples use `f-strings`, `pathlib.Path`, and type hints.
 ## Option documentation
 
 Every configuration option must appear in three places:
+
 1. The option table in `README.md` with type, default, and one-line description.
-2. The reference page in `src_docs/` with a full explanation and example.
-3. The docstring in `plugin.py` (in the `config_scheme` tuple comment).
+1. The reference page in `src_docs/` with a full explanation and example.
+1. The docstring in `plugin.py` (in the `config_scheme` tuple comment).
 
 ## Changelog entries
 

@@ -19,7 +19,6 @@ updates:
     labels:
       - "dependencies"
       - "python"
-    
   # Enable version updates for GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"

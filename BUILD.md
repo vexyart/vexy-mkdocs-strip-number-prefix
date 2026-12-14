@@ -5,6 +5,7 @@ This document describes the comprehensive build, test, and release system for `v
 ## Overview
 
 The project uses a modern Python packaging setup with:
+
 - **Git-tag-based semversioning** using `hatch-vcs`
 - **Comprehensive test suite** with 95%+ coverage
 - **Local development scripts** for build/test/release workflows
@@ -63,6 +64,7 @@ Builds the Python package and verifies it:
 ```
 
 **Features:**
+
 - Cleans previous builds
 - Installs build dependencies
 - Builds wheel and source distributions
@@ -78,6 +80,7 @@ Runs comprehensive test suite:
 ```
 
 **Features:**
+
 - Installs test dependencies
 - Runs code quality checks (ruff, black, mypy)
 - Executes tests with coverage reporting
@@ -100,6 +103,7 @@ Creates git-tag-based releases:
 ```
 
 **Features:**
+
 - Validates semantic versioning
 - Ensures clean working directory
 - Runs tests before release
@@ -151,10 +155,12 @@ make ci             # Full CI workflow
 ### CI Workflow (`.github/workflows/ci.yml`)
 
 **Triggers:**
+
 - Push to `main` or `develop` branches
 - Pull requests to `main` or `develop`
 
 **Jobs:**
+
 - **test**: Runs tests on multiple OS/Python combinations
   - Ubuntu, Windows, macOS
   - Python 3.9, 3.10, 3.11, 3.12, 3.13
@@ -163,6 +169,7 @@ make ci             # Full CI workflow
 - **security**: Security scanning (Bandit, Safety)
 
 **Features:**
+
 - Multiplatform testing
 - Comprehensive coverage reporting
 - Artifact uploading
@@ -171,9 +178,11 @@ make ci             # Full CI workflow
 ### Release Workflow (`.github/workflows/release.yml`)
 
 **Triggers:**
+
 - Git tags matching `v*` pattern
 
 **Jobs:**
+
 - **test**: Pre-release testing
 - **build**: Package building
 - **publish-pypi**: PyPI publishing with trusted publishing
@@ -181,6 +190,7 @@ make ci             # Full CI workflow
 - **post-release**: Summary and notifications
 
 **Features:**
+
 - Automated changelog extraction
 - PyPI attestations for transparency
 - Prerelease detection
@@ -189,6 +199,7 @@ make ci             # Full CI workflow
 ### Dependabot Configuration
 
 Automatic dependency updates:
+
 - **Python dependencies**: Weekly updates on Mondays
 - **GitHub Actions**: Weekly updates on Mondays
 - Pull request limits and auto-assignment
@@ -201,6 +212,7 @@ The project uses `hatch-vcs` for automatic version management:
 ### Version Derivation
 
 Version is automatically derived from git tags:
+
 - `v1.0.0` → `1.0.0`
 - `v1.0.1` → `1.0.1`
 - Development versions include commit hash
@@ -208,22 +220,25 @@ Version is automatically derived from git tags:
 ### Creating Releases
 
 1. **Prepare release:**
+
    ```bash
    # Run tests and build
    make dev-check
    make build
    ```
 
-2. **Create release:**
+1. **Create release:**
+
    ```bash
    # Using script
    ./scripts/release.sh 1.0.0
-   
+
    # Or using make
    make release VERSION=1.0.0
    ```
 
-3. **Automated process:**
+1. **Automated process:**
+
    - Updates CHANGELOG.md
    - Creates git tag
    - Pushes to remote
@@ -234,11 +249,13 @@ Version is automatically derived from git tags:
 ### PyPI Publishing
 
 **Automated (recommended):**
+
 - Push git tag → GitHub Actions → PyPI
 - Uses trusted publishing (no tokens needed)
 - Generates attestations for transparency
 
 **Manual:**
+
 ```bash
 # Build and publish
 make build
@@ -248,6 +265,7 @@ python -m twine upload dist/*
 ### Package Artifacts
 
 Built packages include:
+
 - **Wheel** (`.whl`): Binary distribution
 - **Source distribution** (`.tar.gz`): Source code
 - **Attestations**: Transparency metadata
@@ -261,9 +279,9 @@ Current test coverage: 95%+
 ### Test Types
 
 1. **Unit tests**: Individual function testing
-2. **Integration tests**: Plugin integration with MkDocs
-3. **End-to-end tests**: Full MkDocs build testing
-4. **Edge case tests**: Error handling and boundary conditions
+1. **Integration tests**: Plugin integration with MkDocs
+1. **End-to-end tests**: Full MkDocs build testing
+1. **Edge case tests**: Error handling and boundary conditions
 
 ### Running Tests
 
@@ -302,35 +320,39 @@ pytest tests/test_plugin.py::test_specific_function
 ### Common Issues
 
 1. **Build fails:**
+
    ```bash
    make clean
    make setup
    make build
    ```
 
-2. **Tests fail:**
+1. **Tests fail:**
+
    ```bash
    # Update dependencies
    pip install -e .[dev]
-   
+
    # Run specific test
    pytest tests/test_plugin.py -v
    ```
 
-3. **Version issues:**
+1. **Version issues:**
+
    ```bash
    # Check git tags
    git tag -l
-   
+
    # Check version
    python -c "import mkdocs_strip_number_prefix; print(mkdocs_strip_number_prefix.__version__)"
    ```
 
-4. **Release issues:**
+1. **Release issues:**
+
    ```bash
    # Dry run first
    ./scripts/release.sh --dry-run 1.0.0
-   
+
    # Check working directory
    git status
    ```
@@ -344,9 +366,9 @@ pytest tests/test_plugin.py::test_specific_function
 ## Contributing
 
 1. Fork the repository
-2. Set up development environment: `make setup`
-3. Make changes
-4. Run tests: `make dev-check`
-5. Create pull request
+1. Set up development environment: `make setup`
+1. Make changes
+1. Run tests: `make dev-check`
+1. Create pull request
 
 The CI system will automatically test your changes across multiple platforms and Python versions.

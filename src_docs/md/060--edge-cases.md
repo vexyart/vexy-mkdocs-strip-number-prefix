@@ -69,13 +69,13 @@ Check, in this order:
 
 1. The plugin is listed under `plugins:`. A `plugins:` key replaces MkDocs'
    default list, so also list `search` if you want search.
-2. The pattern is written in single quotes with one backslash:
+1. The pattern is written in single quotes with one backslash:
    `pattern: '^\d+--'`. The form `'^\\d+--'` matches nothing in normal
    filenames.
-3. The pattern matches from the **start** of each path component. `^\d+--`
+1. The pattern matches from the **start** of each path component. `^\d+--`
    does not match `intro--010.md`.
-4. `dry_run` is `false`.
-5. The file is a Markdown page. Images, stylesheets and other assets keep
+1. `dry_run` is `false`.
+1. The file is a Markdown page. Images, stylesheets and other assets keep
    their prefixes. Link to them by their real, prefixed path.
 
 ## A navigation entry still shows digits

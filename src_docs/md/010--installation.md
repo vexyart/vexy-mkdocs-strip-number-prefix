@@ -14,23 +14,29 @@ import package is `mkdocs_strip_number_prefix`, and the MkDocs plugin name is
 
 === "uv"
 
-    ```bash
-    uv pip install --upgrade vexy-mkdocs-strip-number-prefix
-    ```
+````
+```bash
+uv pip install --upgrade vexy-mkdocs-strip-number-prefix
+```
+````
 
 === "pip"
 
-    ```bash
-    python -m pip install --upgrade vexy-mkdocs-strip-number-prefix
-    ```
+````
+```bash
+python -m pip install --upgrade vexy-mkdocs-strip-number-prefix
+```
+````
 
 === "uvx (no install)"
 
-    Run MkDocs with the plugin in a throwaway environment:
+````
+Run MkDocs with the plugin in a throwaway environment:
 
-    ```bash
-    uvx --from mkdocs --with vexy-mkdocs-strip-number-prefix mkdocs build
-    ```
+```bash
+uvx --from mkdocs --with vexy-mkdocs-strip-number-prefix mkdocs build
+```
+````
 
 ## Install from source
 
@@ -56,24 +62,24 @@ The `dev` extra installs `pytest`, `pytest-cov`, `pytest-mock`, `pyyaml`,
 
 1. Print the installed version:
 
-    ```bash
-    python -c "import mkdocs_strip_number_prefix as m; print(m.__version__)"
-    ```
+   ```bash
+   python -c "import mkdocs_strip_number_prefix as m; print(m.__version__)"
+   ```
 
-    The version comes from the git tag the package was built from. A source
-    checkout without the generated `_version.py` file reports `0.0.0+unknown`.
+   The version comes from the git tag the package was built from. A source
+   checkout without the generated `_version.py` file reports `0.0.0+unknown`.
 
-2. Confirm that MkDocs can find the plugin. The package registers this entry
+1. Confirm that MkDocs can find the plugin. The package registers this entry
    point in the `mkdocs.plugins` group:
 
-    ```toml
-    [project.entry-points."mkdocs.plugins"]
-    strip-number-prefix = "mkdocs_strip_number_prefix.plugin:StripNumberPrefixPlugin"
-    ```
+   ```toml
+   [project.entry-points."mkdocs.plugins"]
+   strip-number-prefix = "mkdocs_strip_number_prefix.plugin:StripNumberPrefixPlugin"
+   ```
 
-    If MkDocs reports `The "strip-number-prefix" plugin is not installed`, the
-    plugin is installed in a different Python environment from the one that
-    runs `mkdocs`. Install both into the same environment.
+   If MkDocs reports `The "strip-number-prefix" plugin is not installed`, the
+   plugin is installed in a different Python environment from the one that
+   runs `mkdocs`. Install both into the same environment.
 
 ## Next step
 

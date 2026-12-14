@@ -9,11 +9,11 @@ The plugin is a single class, `StripNumberPrefixPlugin`, in
 
 MkDocs keeps three related values for every file:
 
-| Attribute | Meaning | Example before | Changed by the plugin? |
-|---|---|---|---|
-| `src_path` | Where MkDocs reads the source on disk | `030--guides/010--setup.md` | No |
-| `dest_path` | Where the HTML is written inside `site_dir` | `030--guides/010--setup/index.html` | Yes |
-| `url` | The URL used in links, navigation and the sitemap | `030--guides/010--setup/` | Yes |
+| Attribute   | Meaning                                           | Example before                      | Changed by the plugin? |
+| ----------- | ------------------------------------------------- | ----------------------------------- | ---------------------- |
+| `src_path`  | Where MkDocs reads the source on disk             | `030--guides/010--setup.md`         | No                     |
+| `dest_path` | Where the HTML is written inside `site_dir`       | `030--guides/010--setup/index.html` | Yes                    |
+| `url`       | The URL used in links, navigation and the sitemap | `030--guides/010--setup/`           | Yes                    |
 
 `src_path` must stay unchanged. If it were cleaned, MkDocs would look for
 `guides/setup.md` on disk and fail with `FileNotFoundError`. An early version

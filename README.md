@@ -27,7 +27,7 @@ Install from PyPI:
 uv pip install --system --upgrade vexy-mkdocs-strip-number-prefix
 ```
 
-or from source: 
+or from source:
 
 ```
 pip install git+https://github.com/vexyart/vexy-mkdocs-strip-number-prefix
@@ -60,6 +60,7 @@ mkdocs build
 ```
 
 Generated URLs will be clean:
+
 - `/introduction/`
 - `/getting-started/`
 - `/configuration/`
@@ -82,12 +83,12 @@ plugins:
 
 ### Pattern Examples
 
-| Pattern | Matches | Example |
-|---------|---------|---------|
-| `^\d+--` | Any digits + `--` | `123--file.md` |
+| Pattern    | Matches                 | Example        |
+| ---------- | ----------------------- | -------------- |
+| `^\d+--`   | Any digits + `--`       | `123--file.md` |
 | `^\d{3}--` | Exactly 3 digits + `--` | `001--file.md` |
-| `^\d+-` | Any digits + `-` | `42-file.md` |
-| `^\d+_` | Any digits + `_` | `01_file.md` |
+| `^\d+-`    | Any digits + `-`        | `42-file.md`   |
+| `^\d+_`    | Any digits + `_`        | `01_file.md`   |
 
 ### Collision Handling
 
@@ -111,11 +112,13 @@ plugins:
 ```
 
 Before:
+
 ```markdown
 [Setup Guide](020--setup.md)
 ```
 
 After:
+
 ```markdown
 [Setup Guide](setup.md)
 ```
@@ -236,6 +239,7 @@ ERROR: Multiple files would map to 'intro.md': 010--intro.md, 020--intro.md
 ```
 
 **Solution**: Use unique base names:
+
 - `010--intro-basics.md`
 - `020--intro-advanced.md`
 
@@ -264,6 +268,7 @@ plugins:
 ```
 
 This shows:
+
 - File transformations
 - URL mappings
 - Collision warnings
@@ -309,10 +314,10 @@ mypy src
 Contributions are welcome! Please:
 
 1. Fork the repository
-2. Create a feature branch
-3. Add tests for new functionality
-4. Ensure all tests pass
-5. Submit a pull request
+1. Create a feature branch
+1. Add tests for new functionality
+1. Ensure all tests pass
+1. Submit a pull request
 
 ## License
 

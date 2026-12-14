@@ -13,59 +13,59 @@ checks that the output URLs are clean.
 
 1. Create the source folder and three pages:
 
-    ```bash
-    mkdir -p docs/030--guides
-    printf '# Home\n\nRead the [introduction](010--introduction.md).\n' > docs/index.md
-    printf '# Introduction\n\nNext: [setup](030--guides/010--setup.md).\n' > docs/010--introduction.md
-    printf '# Setup\n\nBack to the [introduction](../010--introduction.md).\n' > docs/030--guides/010--setup.md
-    ```
+   ```bash
+   mkdir -p docs/030--guides
+   printf '# Home\n\nRead the [introduction](010--introduction.md).\n' > docs/index.md
+   printf '# Introduction\n\nNext: [setup](030--guides/010--setup.md).\n' > docs/010--introduction.md
+   printf '# Setup\n\nBack to the [introduction](../010--introduction.md).\n' > docs/030--guides/010--setup.md
+   ```
 
-2. Create `mkdocs.yml` next to the `docs` folder:
+1. Create `mkdocs.yml` next to the `docs` folder:
 
-    ```yaml
-    site_name: Prefix demo
-    plugins:
-      - search
-      - strip-number-prefix
-    ```
+   ```yaml
+   site_name: Prefix demo
+   plugins:
+     - search
+     - strip-number-prefix
+   ```
 
-    Listing `strip-number-prefix` without options uses the defaults:
-    `pattern: '^\d+--'`, `strict: true`, `strip_links: false`,
-    `strip_nav_titles: true`, `verbose: false`, `dry_run: false`.
+   Listing `strip-number-prefix` without options uses the defaults:
+   `pattern: '^\d+--'`, `strict: true`, `strip_links: false`,
+   `strip_nav_titles: true`, `verbose: false`, `dry_run: false`.
 
-3. Build the site:
+1. Build the site:
 
-    ```bash
-    mkdocs build --strict
-    ```
+   ```bash
+   mkdocs build --strict
+   ```
 
-    The build finishes without warnings. The links in step 1 point at the
-    prefixed source files, and MkDocs resolves them to the clean URLs.
+   The build finishes without warnings. The links in step 1 point at the
+   prefixed source files, and MkDocs resolves them to the clean URLs.
 
-4. List the generated pages:
+1. List the generated pages:
 
-    ```bash
-    find site -name index.html | sort
-    ```
+   ```bash
+   find site -name index.html | sort
+   ```
 
-    Result:
+   Result:
 
-    ```text
-    site/guides/setup/index.html
-    site/index.html
-    site/introduction/index.html
-    ```
+   ```text
+   site/guides/setup/index.html
+   site/index.html
+   site/introduction/index.html
+   ```
 
-    No `010--` or `030--` appears in the output paths.
+   No `010--` or `030--` appears in the output paths.
 
-5. Look at a link in the home page:
+1. Look at a link in the home page:
 
-    ```bash
-    grep -o 'href="introduction/"' site/index.html
-    ```
+   ```bash
+   grep -o 'href="introduction/"' site/index.html
+   ```
 
-    The link written as `010--introduction.md` was rendered as
-    `introduction/`.
+   The link written as `010--introduction.md` was rendered as
+   `introduction/`.
 
 ## What happened
 

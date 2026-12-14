@@ -1,15 +1,12 @@
 # this_file: more/mkdocs-strip-number-prefix-refactored/.github/workflows/ci.yml
 name: CI
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   test:
     runs-on: ${{ matrix.os }}
@@ -18,17 +15,14 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
-
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Required for setuptools-scm
-
+          fetch-depth: 0 # Required for setuptools-scm
       - name: Set up Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-
       - name: Cache pip packages
         uses: actions/cache@v4
         with:
@@ -38,27 +32,22 @@ jobs:
           key: ${{ matrix.os }}-pip-${{ hashFiles('**/pyproject.toml') }}
           restore-keys: |
             ${{ matrix.os }}-pip-
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e .[dev]
-
       - name: Run pre-commit
         if: matrix.python-version == '3.11' && matrix.os == 'ubuntu-latest'
         run: pre-commit run --all-files
-
       - name: Run tests
         run: |
           pytest -v --cov=mkdocs_strip_number_prefix --cov-report=xml --cov-report=term
-
       - name: Upload coverage
         if: matrix.python-version == '3.11' && matrix.os == 'ubuntu-latest'
         uses: codecov/codecov-action@v5
         with:
           file: ./coverage.xml
           fail_ci_if_error: true
-
   test-mkdocs-compat:
     name: MkDocs compat (${{ matrix.mkdocs-version }})
     runs-on: ubuntu-latest
@@ -70,40 +59,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
       - name: Install plugin + pinned MkDocs version
         run: |
           python -m pip install --upgrade pip
           pip install -e ".[dev]" "${{ matrix.mkdocs-version }}"
-
       - name: Run tests
         run: pytest -q
-
   lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -e .[dev]
-
       - name: Run ruff
         run: ruff check --output-format=github .
-
       - name: Run black
         run: black --check --diff .
-
       - name: Run mypy
         run: mypy src

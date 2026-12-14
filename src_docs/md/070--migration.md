@@ -28,45 +28,48 @@ docs/
 
 ## Comparison
 
-| Feature | awesome-pages | strip-number-prefix |
-|---|---|---|
-| Control navigation order | Yes, in `.pages` files | Yes, through filename prefixes |
-| Remove prefixes from URLs | No | Yes |
-| Needs a file per folder | Yes (`.pages`) | No |
-| Works in subfolders | Yes | Yes |
-| Detects URL collisions | No | Yes (`strict`) |
-| Cleans section titles from folder names | Not applicable | Yes (`strip_nav_titles`) |
+| Feature                                 | awesome-pages          | strip-number-prefix            |
+| --------------------------------------- | ---------------------- | ------------------------------ |
+| Control navigation order                | Yes, in `.pages` files | Yes, through filename prefixes |
+| Remove prefixes from URLs               | No                     | Yes                            |
+| Needs a file per folder                 | Yes (`.pages`)         | No                             |
+| Works in subfolders                     | Yes                    | Yes                            |
+| Detects URL collisions                  | No                     | Yes (`strict`)                 |
+| Cleans section titles from folder names | Not applicable         | Yes (`strip_nav_titles`)       |
 
 ## Migration steps
 
 1. Note the order that each `.pages` file defines.
-2. Rename the files and folders with numeric prefixes in that order. Leave
+
+1. Rename the files and folders with numeric prefixes in that order. Leave
    gaps so you can insert pages later:
 
-    ```bash
-    git mv docs/intro.md docs/010--intro.md
-    git mv docs/getting-started docs/020--getting-started
-    ```
+   ```bash
+   git mv docs/intro.md docs/010--intro.md
+   git mv docs/getting-started docs/020--getting-started
+   ```
 
-3. Update internal links to the new filenames, for example
+1. Update internal links to the new filenames, for example
    `[Intro](intro.md)` becomes `[Intro](010--intro.md)`. MkDocs resolves them
    to the clean URLs. See [Links and navigation](050--links-and-navigation.md).
-4. Delete the `.pages` files.
-5. Replace the plugin in `mkdocs.yml`:
 
-    ```yaml
-    # Before
-    plugins:
-      - search
-      - awesome-pages
+1. Delete the `.pages` files.
 
-    # After
-    plugins:
-      - search
-      - strip-number-prefix
-    ```
+1. Replace the plugin in `mkdocs.yml`:
 
-6. Build with `mkdocs build --strict` and check that the URLs in `site/` have
+   ```yaml
+   # Before
+   plugins:
+     - search
+     - awesome-pages
+
+   # After
+   plugins:
+     - search
+     - strip-number-prefix
+   ```
+
+1. Build with `mkdocs build --strict` and check that the URLs in `site/` have
    no prefixes and that there are no link warnings.
 
 The URLs of renamed pages are the same as before, because the prefix is

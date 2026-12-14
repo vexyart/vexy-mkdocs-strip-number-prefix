@@ -390,8 +390,8 @@ class TestStripNumberPrefixPlugin:
 
         # Create nav item without title
         nav_item = Mock()
-        if hasattr(nav_item, 'title'):
-            delattr(nav_item, 'title')
+        if hasattr(nav_item, "title"):
+            delattr(nav_item, "title")
         nav_item.children = []
 
         nav = Mock(spec=Navigation)
@@ -518,7 +518,9 @@ class TestStripNumberPrefixPlugin:
 
         # Create test markdown files with numeric prefixes
         (docs_dir / "index.md").write_text("# Welcome\nThis is the home page.")
-        (docs_dir / "010--getting-started.md").write_text("# Getting Started\nIntroduction content.")
+        (docs_dir / "010--getting-started.md").write_text(
+            "# Getting Started\nIntroduction content."
+        )
         (docs_dir / "020--advanced.md").write_text("# Advanced Topics\nAdvanced content.")
 
         # Create subdirectory with prefixed files
@@ -529,21 +531,21 @@ class TestStripNumberPrefixPlugin:
 
         # Create MkDocs config
         mkdocs_config = {
-            'site_name': 'Test Site',
-            'docs_dir': str(docs_dir),
-            'site_dir': str(site_dir),
-            'plugins': [
-                'search',
+            "site_name": "Test Site",
+            "docs_dir": str(docs_dir),
+            "site_dir": str(site_dir),
+            "plugins": [
+                "search",
                 {
-                    'strip-number-prefix': {
-                        'pattern': r'^\d+--',
-                        'strict': True,
-                        'strip_nav_titles': True,
-                        'verbose': False
+                    "strip-number-prefix": {
+                        "pattern": r"^\d+--",
+                        "strict": True,
+                        "strip_nav_titles": True,
+                        "verbose": False,
                     }
-                }
+                },
             ],
-            'theme': 'mkdocs'
+            "theme": "mkdocs",
         }
 
         # Import MkDocs and run build
@@ -554,6 +556,7 @@ class TestStripNumberPrefixPlugin:
             # Create config file temporarily
             config_file = tmp_path / "mkdocs.yml"
             import yaml
+
             config_file.write_text(yaml.dump(mkdocs_config))
 
             # Load and build
@@ -596,7 +599,7 @@ class TestStripNumberPrefixPlugin:
         mock_file.is_documentation_page.return_value = True
 
         # Use actual path separators but ensure processing happens
-        if os.sep == '\\':  # Running on Windows
+        if os.sep == "\\":  # Running on Windows
             mock_file.src_path = "guides\\010--setup.md"
             mock_file.dest_path = "guides\\010--setup\\index.html"
             expected_dest_parts = ["guides", "setup", "index.html"]
@@ -662,7 +665,9 @@ class TestStripNumberPrefixPlugin:
 
         # Create nested structure with various prefix patterns
         (docs_dir / "index.md").write_text("# Welcome\nThis is the home page.")
-        (docs_dir / "010--getting-started.md").write_text("# Getting Started\nIntroduction content.")
+        (docs_dir / "010--getting-started.md").write_text(
+            "# Getting Started\nIntroduction content."
+        )
         (docs_dir / "020--advanced.md").write_text("# Advanced Topics\nAdvanced content.")
 
         # Create subdirectory with prefixed files
@@ -681,23 +686,23 @@ class TestStripNumberPrefixPlugin:
 
         # Create MkDocs config with comprehensive plugin settings
         mkdocs_config = {
-            'site_name': 'Test Site',
-            'docs_dir': str(docs_dir),
-            'site_dir': str(site_dir),
-            'plugins': [
-                'search',
+            "site_name": "Test Site",
+            "docs_dir": str(docs_dir),
+            "site_dir": str(site_dir),
+            "plugins": [
+                "search",
                 {
-                    'strip-number-prefix': {
-                        'pattern': r'^\d+--',
-                        'strict': True,
-                        'strip_nav_titles': True,
-                        'strip_links': True,
-                        'verbose': False,
-                        'dry_run': False
+                    "strip-number-prefix": {
+                        "pattern": r"^\d+--",
+                        "strict": True,
+                        "strip_nav_titles": True,
+                        "strip_links": True,
+                        "verbose": False,
+                        "dry_run": False,
                     }
-                }
+                },
             ],
-            'theme': 'mkdocs'
+            "theme": "mkdocs",
         }
 
         # Import MkDocs and run build
@@ -708,6 +713,7 @@ class TestStripNumberPrefixPlugin:
             # Create config file temporarily
             config_file = tmp_path / "mkdocs.yml"
             import yaml
+
             config_file.write_text(yaml.dump(mkdocs_config))
 
             # Load and build
@@ -757,23 +763,23 @@ class TestStripNumberPrefixPlugin:
         """)
 
         mkdocs_config = {
-            'site_name': 'Full Options Test',
-            'docs_dir': str(docs_dir),
-            'site_dir': str(site_dir),
-            'plugins': [
-                'search',
+            "site_name": "Full Options Test",
+            "docs_dir": str(docs_dir),
+            "site_dir": str(site_dir),
+            "plugins": [
+                "search",
                 {
-                    'strip-number-prefix': {
-                        'pattern': r'^\d+--',
-                        'strict': True,
-                        'strip_nav_titles': True,
-                        'strip_links': True,
-                        'verbose': True,
-                        'dry_run': False
+                    "strip-number-prefix": {
+                        "pattern": r"^\d+--",
+                        "strict": True,
+                        "strip_nav_titles": True,
+                        "strip_links": True,
+                        "verbose": True,
+                        "dry_run": False,
                     }
-                }
+                },
             ],
-            'theme': 'mkdocs'
+            "theme": "mkdocs",
         }
 
         try:
@@ -782,6 +788,7 @@ class TestStripNumberPrefixPlugin:
 
             config_file = tmp_path / "mkdocs.yml"
             import yaml
+
             config_file.write_text(yaml.dump(mkdocs_config))
 
             config = load_config(config_file=str(config_file))
@@ -832,6 +839,7 @@ class TestStripNumberPrefixPlugin:
 
         # Test dry-run for navigation
         from mkdocs.structure.nav import Navigation
+
         nav_item = Mock()
         nav_item.title = "010--getting-started"
         nav_item.children = []
@@ -850,6 +858,7 @@ class TestStripNumberPrefixPlugin:
 
         # Test dry-run for links
         from mkdocs.structure.pages import Page
+
         markdown = "See [Getting Started](010--getting-started.md) for details."
         page = Mock(spec=Page)
 
@@ -861,6 +870,7 @@ class TestStripNumberPrefixPlugin:
 
             # Should log dry-run for links
             assert any("DRY RUN" in str(call) for call in mock_logger.info.call_args_list)
+
     def test_on_files_no_prefix_pattern(self, plugin, mkdocs_config, mock_file):
         """Test on_files when prefix_pattern is None."""
         plugin.prefix_pattern = None  # Explicitly set to None
@@ -1053,4 +1063,3 @@ class TestStripNumberPrefixPlugin:
             mock_logger.info.assert_called()
             call_args = str(mock_logger.info.call_args_list)
             assert "DRY RUN" in call_args
-

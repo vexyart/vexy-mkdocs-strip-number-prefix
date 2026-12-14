@@ -61,15 +61,15 @@ and every page except this one has a numeric prefix, for example
 
 ## Where to go next
 
-| If you want to | Read |
-|---|---|
-| Install the package | [Installation](010--installation.md) |
-| Get a working site in five minutes | [Quickstart](020--quickstart.md) |
-| Look up an option | [Configuration](030--configuration.md) |
-| Understand what happens during a build | [How it works](040--how-it-works.md) |
-| Write links between prefixed pages | [Links and navigation](050--links-and-navigation.md) |
-| Fix a collision or a broken link | [Edge cases and troubleshooting](060--edge-cases.md) |
-| Replace `mkdocs-awesome-pages-plugin` | [Migrating from awesome-pages](070--migration.md) |
+| If you want to                         | Read                                                 |
+| -------------------------------------- | ---------------------------------------------------- |
+| Install the package                    | [Installation](010--installation.md)                 |
+| Get a working site in five minutes     | [Quickstart](020--quickstart.md)                     |
+| Look up an option                      | [Configuration](030--configuration.md)               |
+| Understand what happens during a build | [How it works](040--how-it-works.md)                 |
+| Write links between prefixed pages     | [Links and navigation](050--links-and-navigation.md) |
+| Fix a collision or a broken link       | [Edge cases and troubleshooting](060--edge-cases.md) |
+| Replace `mkdocs-awesome-pages-plugin`  | [Migrating from awesome-pages](070--migration.md)    |
 
 ## Requirements
 

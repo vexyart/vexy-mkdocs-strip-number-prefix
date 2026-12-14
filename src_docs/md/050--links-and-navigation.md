@@ -38,7 +38,7 @@ resolves them. Two things go wrong:
 1. The rewritten filename no longer matches any source file.
    `[Intro](010--intro.md)` becomes `[Intro](intro.md)`, and MkDocs cannot
    find `intro.md`.
-2. Only the filename is cleaned, not the folders.
+1. Only the filename is cleaned, not the folders.
    `030--guides/010--setup.md` becomes `030--guides/setup.md`, which matches
    neither the source path nor the clean URL.
 

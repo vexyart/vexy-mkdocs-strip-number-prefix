@@ -8,13 +8,13 @@ Write patterns in single-quoted YAML strings with single backslashes.
 
 ## Common formats
 
-| Pattern | Matches | Example source → URL |
-|---|---|---|
+| Pattern              | Matches                         | Example source → URL     |
+| -------------------- | ------------------------------- | ------------------------ |
 | `'^\d+--'` (default) | Any number of digits, then `--` | `123--file.md` → `file/` |
-| `'^\d{3}--'` | Exactly three digits, then `--` | `001--file.md` → `file/` |
-| `'^\d+-'` | Digits, then one `-` | `42-file.md` → `file/` |
-| `'^\d+_'` | Digits, then `_` | `01_file.md` → `file/` |
-| `'^[0-9]{2,4}-'` | Two to four digits, then `-` | `0001-file.md` → `file/` |
+| `'^\d{3}--'`         | Exactly three digits, then `--` | `001--file.md` → `file/` |
+| `'^\d+-'`            | Digits, then one `-`            | `42-file.md` → `file/`   |
+| `'^\d+_'`            | Digits, then `_`                | `01_file.md` → `file/`   |
+| `'^[0-9]{2,4}-'`     | Two to four digits, then `-`    | `0001-file.md` → `file/` |
 
 ## Three-digit prefixes only
 

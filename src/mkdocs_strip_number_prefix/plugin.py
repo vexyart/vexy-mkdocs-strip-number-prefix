@@ -79,7 +79,9 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
 
             clean_parts: list[str] = []
             for part in src_parts:
-                clean_parts.append(self.prefix_pattern.sub("", part) if self.prefix_pattern.match(part) else part)
+                clean_parts.append(
+                    self.prefix_pattern.sub("", part) if self.prefix_pattern.match(part) else part
+                )
 
             cleaned_virtual_src = str(Path(*clean_parts))
 
@@ -89,7 +91,9 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
 
                 if self.config["verbose"]:
                     logger.info(
-                        "StripNumberPrefix: virtual clean path %s -> %s", file.src_path, cleaned_virtual_src
+                        "StripNumberPrefix: virtual clean path %s -> %s",
+                        file.src_path,
+                        cleaned_virtual_src,
                     )
 
         # ------------------------------------------------------------------
@@ -191,7 +195,9 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
             return nav
 
         if self.config["dry_run"]:
-            logger.info("DRY RUN: Navigation title processing would be performed but is skipped in dry-run mode")
+            logger.info(
+                "DRY RUN: Navigation title processing would be performed but is skipped in dry-run mode"
+            )
             return nav
 
         def clean_navigation_titles(nav_items: list) -> None:
@@ -203,14 +209,18 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
                     # Strip the numeric prefix from the title
                     # Handle both file format (010--title) and navigation format (010 title)
                     nav_pattern = re.compile(r"^\d+\s+")
-                    if self.prefix_pattern.match(original_title) or nav_pattern.match(original_title):
+                    if self.prefix_pattern.match(original_title) or nav_pattern.match(
+                        original_title
+                    ):
                         # Use the navigation pattern if the original pattern doesn't match
                         if nav_pattern.match(original_title):
                             cleaned_title = nav_pattern.sub("", original_title).strip()
                         else:
                             cleaned_title = self.prefix_pattern.sub("", original_title)
                             # Convert dashes to spaces and clean up formatting
-                            cleaned_title = cleaned_title.replace("--", "").replace("-", " ").strip()
+                            cleaned_title = (
+                                cleaned_title.replace("--", "").replace("-", " ").strip()
+                            )
 
                         # Capitalize appropriately
                         if cleaned_title:
@@ -231,7 +241,11 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
         return nav
 
     def on_page_markdown(
-        self, markdown: str, page: Page, config: MkDocsConfig, files: Files  # noqa: ARG002
+        self,
+        markdown: str,
+        page: Page,
+        config: MkDocsConfig,
+        files: Files,  # noqa: ARG002
     ) -> str:
         """Optionally rewrite internal links to remove prefixes."""
         if not self.config["strip_links"] or not self.prefix_pattern:
@@ -260,7 +274,9 @@ class StripNumberPrefixPlugin(BasePlugin):  # type: ignore[no-untyped-call,type-
             filename = Path(path_part).name
             if self.prefix_pattern and self.prefix_pattern.match(filename):
                 # Strip prefix
-                new_filename = self.prefix_pattern.sub("", filename) if self.prefix_pattern else filename
+                new_filename = (
+                    self.prefix_pattern.sub("", filename) if self.prefix_pattern else filename
+                )
                 parent = Path(path_part).parent
 
                 if parent == Path("."):
