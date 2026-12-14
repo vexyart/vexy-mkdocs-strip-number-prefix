@@ -65,7 +65,7 @@ jobs:
         run: |
           ls dist/
           ls dist/*-"${TAG#v}"-*.whl >/dev/null || ls dist/*-"${TAG#v}".tar.gz >/dev/null
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
