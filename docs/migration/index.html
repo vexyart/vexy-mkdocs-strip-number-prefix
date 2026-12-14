@@ -1046,22 +1046,30 @@ extra files are needed:</p>
 </table>
 <h2 id="migration-steps">Migration steps<a class="headerlink" href="#migration-steps" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Note the order that each <code>.pages</code> file defines.</li>
+<li>
+<p>Note the order that each <code>.pages</code> file defines.</p>
+</li>
 <li>
 <p>Rename the files and folders with numeric prefixes in that order. Leave
    gaps so you can insert pages later:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>mv<span class="w"> </span>docs/intro.md<span class="w"> </span>docs/010--intro.md
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>git<span class="w"> </span>mv<span class="w"> </span>docs/getting-started<span class="w"> </span>docs/020--getting-started
 </code></pre></div>
-</li>
+<ol>
 <li>
 <p>Update internal links to the new filenames, for example
    <code>[Intro](intro.md)</code> becomes <code>[Intro](010--intro.md)</code>. MkDocs resolves them
    to the clean URLs. See <a href="../links-and-navigation/">Links and navigation</a>.</p>
 </li>
-<li>Delete the <code>.pages</code> files.</li>
+<li>
+<p>Delete the <code>.pages</code> files.</p>
+</li>
 <li>
 <p>Replace the plugin in <code>mkdocs.yml</code>:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Before</span>
 <a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nt">plugins</span><span class="p">:</span>
 <a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
@@ -1072,11 +1080,9 @@ extra files are needed:</p>
 <a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
 <a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">strip-number-prefix</span>
 </code></pre></div>
-</li>
-<li>
-<p>Build with <code>mkdocs build --strict</code> and check that the URLs in <code>site/</code> have
-   no prefixes and that there are no link warnings.</p>
-</li>
+<ol>
+<li>Build with <code>mkdocs build --strict</code> and check that the URLs in <code>site/</code> have
+   no prefixes and that there are no link warnings.</li>
 </ol>
 <p>The URLs of renamed pages are the same as before, because the prefix is
 removed again. <code>docs/intro.md</code> was served at <code>/intro/</code>, and

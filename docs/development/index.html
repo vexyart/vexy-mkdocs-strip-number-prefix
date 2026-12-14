@@ -1141,25 +1141,23 @@
 </table>
 <h2 id="set-up">Set up<a class="headerlink" href="#set-up" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Clone the repository:</p>
+<li>Clone the repository:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vexyart/vexy-mkdocs-strip-number-prefix
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">cd</span><span class="w"> </span>vexy-mkdocs-strip-number-prefix
 </code></pre></div>
-</li>
-<li>
-<p>Install the package in editable mode with the development extras:</p>
+<ol>
+<li>Install the package in editable mode with the development extras:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
 </code></pre></div>
 <p><code>make setup</code> and <code>./scripts/dev.sh setup</code> do the same through the helper
-scripts.</p>
-</li>
-<li>
-<p>Optionally install the pre-commit hooks:</p>
+   scripts.</p>
+<ol>
+<li>Optionally install the pre-commit hooks:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>pre-commit<span class="w"> </span>install
 </code></pre></div>
-</li>
-</ol>
 <h2 id="run-the-tests">Run the tests<a class="headerlink" href="#run-the-tests" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pytest
 </code></pre></div>
@@ -1203,17 +1201,21 @@ from the tag <code>v1.0.13</code> produces version <code>1.0.13</code>; a build 
 produces a development version such as <code>1.0.14.dev2+g1a2b3c4</code>.</p>
 <h2 id="release">Release<a class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
 <ol>
-<li>Make sure the tests pass and <code>CHANGELOG.md</code> describes the changes.</li>
-<li>Set a PyPI token for <code>uv publish</code>, for example in <code>UV_PUBLISH_TOKEN</code>.</li>
+<li>
+<p>Make sure the tests pass and <code>CHANGELOG.md</code> describes the changes.</p>
+</li>
+<li>
+<p>Set a PyPI token for <code>uv publish</code>, for example in <code>UV_PUBLISH_TOKEN</code>.</p>
+</li>
 <li>
 <p>Run:</p>
+</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>./publish.sh
 </code></pre></div>
 <p><code>publish.sh</code> runs <code>uvx gitnextver</code>, which commits pending changes, creates
-the next <code>vX.Y.Z</code> tag and pushes it. It then builds the package from that
-tag with <code>./build.sh package</code> and uploads <code>dist/*</code> with <code>uv publish</code>.</p>
-</li>
-</ol>
+   the next <code>vX.Y.Z</code> tag and pushes it. It then builds the package from that
+   tag with <code>./build.sh package</code> and uploads <code>dist/*</code> with <code>uv publish</code>.</p>
 <p>Pushing a <code>v*</code> tag also starts <code>.github/workflows/release.yml</code>, which builds
 the package, uploads it to PyPI with trusted publishing
 (<code>skip-existing: true</code>, so a version already uploaded by <code>publish.sh</code> does not

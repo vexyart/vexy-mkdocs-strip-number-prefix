@@ -1016,23 +1016,35 @@ import package is <code>mkdocs_strip_number_prefix</code>, and the MkDocs plugin
   is missing.</li>
 </ul>
 <h2 id="install-from-pypi">Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Permanent link">&para;</a></h2>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:3"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><input id="__tabbed_1_3" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label><label for="__tabbed_1_2">pip</label><label for="__tabbed_1_3">uvx (no install)</label></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:1"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">uv</label></div>
 <div class="tabbed-content">
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>uv<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>vexy-mkdocs-strip-number-prefix
+<div class="tabbed-block"></div>
+</div>
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>```bash
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>uv pip install --upgrade vexy-mkdocs-strip-number-prefix
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:1"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">pip</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>vexy-mkdocs-strip-number-prefix
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>```bash
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>python -m pip install --upgrade vexy-mkdocs-strip-number-prefix
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>```
 </code></pre></div>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:1"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">uvx (no install)</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block"></div>
 </div>
-<div class="tabbed-block">
-<p>Run MkDocs with the plugin in a throwaway environment:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>uvx<span class="w"> </span>--from<span class="w"> </span>mkdocs<span class="w"> </span>--with<span class="w"> </span>vexy-mkdocs-strip-number-prefix<span class="w"> </span>mkdocs<span class="w"> </span>build
+</div>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Run MkDocs with the plugin in a throwaway environment:
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>```bash
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>uvx --from mkdocs --with vexy-mkdocs-strip-number-prefix mkdocs build
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>```
 </code></pre></div>
-</div>
-</div>
-</div>
 <h2 id="install-from-source">Install from source<a class="headerlink" href="#install-from-source" title="Permanent link">&para;</a></h2>
 <p>To use the latest commit from the <code>main</code> branch:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vexyart/vexy-mkdocs-strip-number-prefix
@@ -1047,24 +1059,22 @@ mode with the development extras:</p>
 <code>ruff</code>, <code>black</code>, <code>mypy</code> and <code>pre-commit</code>. See <a href="../development/">Development</a>.</p>
 <h2 id="check-the-installation">Check the installation<a class="headerlink" href="#check-the-installation" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Print the installed version:</p>
+<li>Print the installed version:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import mkdocs_strip_number_prefix as m; print(m.__version__)"</span>
 </code></pre></div>
 <p>The version comes from the git tag the package was built from. A source
-checkout without the generated <code>_version.py</code> file reports <code>0.0.0+unknown</code>.</p>
-</li>
-<li>
-<p>Confirm that MkDocs can find the plugin. The package registers this entry
-   point in the <code>mkdocs.plugins</code> group:</p>
+   checkout without the generated <code>_version.py</code> file reports <code>0.0.0+unknown</code>.</p>
+<ol>
+<li>Confirm that MkDocs can find the plugin. The package registers this entry
+   point in the <code>mkdocs.plugins</code> group:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="k">[project.entry-points.</span><span class="s2">"mkdocs.plugins"</span><span class="k">]</span>
 <a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">strip-number-prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mkdocs_strip_number_prefix.plugin:StripNumberPrefixPlugin"</span>
 </code></pre></div>
 <p>If MkDocs reports <code>The "strip-number-prefix" plugin is not installed</code>, the
-plugin is installed in a different Python environment from the one that
-runs <code>mkdocs</code>. Install both into the same environment.</p>
-</li>
-</ol>
+   plugin is installed in a different Python environment from the one that
+   runs <code>mkdocs</code>. Install both into the same environment.</p>
 <h2 id="next-step">Next step<a class="headerlink" href="#next-step" title="Permanent link">&para;</a></h2>
 <p>Continue with the <a href="../quickstart/">Quickstart</a>.</p>
 

@@ -994,34 +994,34 @@ checks that the output URLs are clean.</p>
 </ul>
 <h2 id="steps">Steps<a class="headerlink" href="#steps" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Create the source folder and three pages:</p>
+<li>Create the source folder and three pages:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>mkdir<span class="w"> </span>-p<span class="w"> </span>docs/030--guides
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'# Home\n\nRead the [introduction](010--introduction.md).\n'</span><span class="w"> </span>&gt;<span class="w"> </span>docs/index.md
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'# Introduction\n\nNext: [setup](030--guides/010--setup.md).\n'</span><span class="w"> </span>&gt;<span class="w"> </span>docs/010--introduction.md
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="nb">printf</span><span class="w"> </span><span class="s1">'# Setup\n\nBack to the [introduction](../010--introduction.md).\n'</span><span class="w"> </span>&gt;<span class="w"> </span>docs/030--guides/010--setup.md
 </code></pre></div>
-</li>
-<li>
-<p>Create <code>mkdocs.yml</code> next to the <code>docs</code> folder:</p>
+<ol>
+<li>Create <code>mkdocs.yml</code> next to the <code>docs</code> folder:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">site_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Prefix demo</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nt">plugins</span><span class="p">:</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">search</span>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">strip-number-prefix</span>
 </code></pre></div>
 <p>Listing <code>strip-number-prefix</code> without options uses the defaults:
-<code>pattern: '^\d+--'</code>, <code>strict: true</code>, <code>strip_links: false</code>,
-<code>strip_nav_titles: true</code>, <code>verbose: false</code>, <code>dry_run: false</code>.</p>
-</li>
-<li>
-<p>Build the site:</p>
+   <code>pattern: '^\d+--'</code>, <code>strict: true</code>, <code>strip_links: false</code>,
+   <code>strip_nav_titles: true</code>, <code>verbose: false</code>, <code>dry_run: false</code>.</p>
+<ol>
+<li>Build the site:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>mkdocs<span class="w"> </span>build<span class="w"> </span>--strict
 </code></pre></div>
 <p>The build finishes without warnings. The links in step 1 point at the
-prefixed source files, and MkDocs resolves them to the clean URLs.</p>
-</li>
-<li>
-<p>List the generated pages:</p>
+   prefixed source files, and MkDocs resolves them to the clean URLs.</p>
+<ol>
+<li>List the generated pages:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>find<span class="w"> </span>site<span class="w"> </span>-name<span class="w"> </span>index.html<span class="w"> </span><span class="p">|</span><span class="w"> </span>sort
 </code></pre></div>
 <p>Result:</p>
@@ -1030,15 +1030,13 @@ prefixed source files, and MkDocs resolves them to the clean URLs.</p>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>site/introduction/index.html
 </code></pre></div>
 <p>No <code>010--</code> or <code>030--</code> appears in the output paths.</p>
-</li>
-<li>
-<p>Look at a link in the home page:</p>
+<ol>
+<li>Look at a link in the home page:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>grep<span class="w"> </span>-o<span class="w"> </span><span class="s1">'href="introduction/"'</span><span class="w"> </span>site/index.html
 </code></pre></div>
 <p>The link written as <code>010--introduction.md</code> was rendered as
-<code>introduction/</code>.</p>
-</li>
-</ol>
+   <code>introduction/</code>.</p>
 <h2 id="what-happened">What happened<a class="headerlink" href="#what-happened" title="Permanent link">&para;</a></h2>
 <ul>
 <li>MkDocs collected <code>index.md</code>, <code>010--introduction.md</code> and
